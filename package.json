@@ -1,0 +1,24 @@
+{
+  "name": "chatgpt-local-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build:siwc": "npm run build --prefix vendor/siwc-local",
+    "build": "npm run build:siwc && tsc -p tsconfig.json && node scripts/package.mjs",
+    "start": "node dist/index.js",
+    "mcpb": "npx @anthropic-ai/mcpb pack"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@siwc/local": "file:vendor/siwc-local",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

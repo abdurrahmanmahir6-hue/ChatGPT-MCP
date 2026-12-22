@@ -1,0 +1,30 @@
+{
+  "$schema": "https://raw.githubusercontent.com/anthropics/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "chatgpt-local-mcp",
+  "version": "0.1.0",
+  "description": "Use an authorized ChatGPT plan from a local coding-agent MCP and keep a separate local chat history.",
+  "author": { "name": "Local developer" },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": { "CHATGPT_MCP_DATA_DIR": "${user_config.dataDir}" }
+    }
+  },
+  "user_config": {
+    "dataDir": {
+      "type": "directory",
+      "title": "Local chat data directory",
+      "description": "Stores MCP chat history and encrypted ChatGPT sign-in credentials.",
+      "default": "${HOME}/.chatgpt-local-mcp",
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": ["win32"]
+  }
+}
