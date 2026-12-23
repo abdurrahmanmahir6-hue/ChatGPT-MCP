@@ -32,10 +32,35 @@ The local dashboard opens at `http://127.0.0.1:43127`. Recent chats, projects, m
 
 ## Quick start
 
+The fastest setup is to give this repository URL to the coding agent where you want to use the MCP:
+
+```text
+https://github.com/abdurrahmanmahir6-hue/ChatGPT-MCP.git
+```
+
+Copy the URL above and send your agent a request like this (replace the agent name):
+
+```text
+Add this repository as a local stdio MCP server in [Codex / Claude Code / OpenCode / Antigravity / your agent]:
+https://github.com/abdurrahmanmahir6-hue/ChatGPT-MCP.git
+
+Read the repository README. On Windows, clone the repo, run npm install and npm run build, then register the built dist/index.js with this agent using its supported MCP configuration. Use the correct absolute path and the agent's documented config format. Show me where you added it and how to restart or reload the agent. Do not commit or push changes.
+```
+
+This server currently requires Windows and Node.js 22.12 or later. After the agent has added it, ask the agent to call `open_dashboard` or `connect_chatgpt` to sign in.
 
 ## Manual stdio configuration
 
-The same stdio process can be added manually to Codex CLI, Claude Code, OpenCode, and OpenClaw:
+If you prefer to configure it yourself, first clone the repository and build it:
+
+```powershell
+git clone https://github.com/abdurrahmanmahir6-hue/ChatGPT-MCP.git
+cd ChatGPT-MCP
+npm install
+npm run build
+```
+
+Then register the built `dist/index.js` as a local stdio MCP server in your coding agent. The exact configuration file and key names vary by agent; use its MCP setup instructions. The common server entry has this shape (replace the path with the absolute path to your clone):
 
 ```json
 {
@@ -48,7 +73,7 @@ The same stdio process can be added manually to Codex CLI, Claude Code, OpenCode
 }
 ```
 
-Use your actual absolute path. For Claude Desktop, install the generated MCPB file from `dist/chatgpt-local-mcp.mcpb`.
+Restart or reload the coding agent after saving its MCP configuration. For Claude Desktop, install the generated MCPB file from `dist/chatgpt-local-mcp.mcpb` instead.
 
 ## Local data and credentials
 
